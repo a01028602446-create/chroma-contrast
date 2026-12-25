@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>chroma-contrast</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --fg:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>chroma-contrast</h1>
+    <p>WCAG AA/AAA foreground-background color contrast ratio checker</p>
+    <label>Foreground<input id="fg" type="color" value="#1e293b" /></label>
+     <label>Background<input id="bg" type="color" value="#f8fafc" /></label>
+     <pre id="out"></pre>
+  </main>
+  <script>
+    function lum(hex){const c=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}function go(){const l1=lum(fg.value),l2=lum(bg.value);const r=((Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05));out.textContent=`Contrast Ratio: ${r.toFixed(2)}:1\nAA Normal: ${r>=4.5?'PASS':'FAIL'}\nAAA Normal: ${r>=7?'PASS':'FAIL'}`;}fg.oninput=bg.oninput=go;go();
+  </script>
+</body>
+</html>
